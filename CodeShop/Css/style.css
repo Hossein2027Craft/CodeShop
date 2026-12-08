@@ -1,0 +1,943 @@
+/* ================= تنظیمات اولیه ================= */
+/* ریست فاصله‌ها و تنظیم اندازه */
+* {
+    margin: 0; /* حذف فاصله بیرونی */
+    padding: 0; /* حذف فاصله داخلی */
+    box-sizing: border-box; /* محاسبه بهتر اندازه */
+}
+
+/* ظاهر کلی صفحه */
+body {
+    /* فونت سایت */
+    font-family: Tahoma, Arial, sans-serif;
+    /* پس‌زمینه گرادیانی */
+    background: linear-gradient(
+            120deg,
+            #eef2ff,
+            #f7f8fc,
+            #e0e7ff,
+            #f7f8fc
+    );
+    /* بزرگ کردن گرادیان */
+    background-size: 400% 400%;
+    /* اجرای انیمیشن */
+    animation: backgroundMove 12s ease infinite;
+    /* رنگ متن */
+    color: #1f2937;
+}
+
+/* ================= Header ================= */
+.header {
+    height: 70px; /* ارتفاع هدر */
+    background: white; /* رنگ هدر */
+    display: flex; /* چیدمان افقی */
+    align-items: center; /* وسط‌چین عمودی */
+    justify-content: space-between; /* فاصله بین عناصر */
+    padding: 0 8%; /* فاصله از کناره‌ها */
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05); /* سایه */
+    position: fixed;
+    top: 0px;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* ================= لوگو ================= */
+.logo {
+    font-size: 27px; /* اندازه لوگو */
+    font-weight: bold; /* ضخیم کردن */
+    color: #111827; /* رنگ لوگو */
+    align-items: center;
+    display: flex;
+}
+
+/* رنگ بخش CodeShop */
+.logo span {
+    color: #6366f1; /* رنگ بنفش */
+}
+
+/* ================= منو ================= */
+.navbar {
+    display: flex; /* قرار دادن لینک‌ها کنار هم */
+    gap: 35px; /* فاصله بین لینک‌ها */
+}
+
+/* لینک‌های منو */
+.navbar a {
+    text-decoration: none; /* حذف خط زیر لینک */
+    color: #374151; /* رنگ لینک */
+    font-size: 15px; /* اندازه متن */
+
+    transition: 0.3s; /* انیمیشن تغییر */
+}
+
+/* حالت موس روی لینک */
+.navbar a:hover {
+    color: #6366f1; /* تغییر رنگ */
+}
+
+/* ================= دکمه‌های Header ================= */
+.header-buttons {
+    display: flex; /* کنار هم */
+    gap: 10px; /* فاصله دکمه‌ها */
+}
+
+/* تنظیم مشترک دکمه‌ها */
+.login-btn,
+.cart-btn {
+    border: none; /* حذف حاشیه */
+    padding: 10px 18px; /* فاصله داخلی */
+    border-radius: 8px; /* گرد کردن گوشه‌ها */
+    cursor: pointer; /* شکل موس */
+    font-family: inherit; /* استفاده از فونت اصلی */
+    text-decoration: none;
+}
+
+.Register-btn,
+.cart-btn {
+    border: none; /* حذف حاشیه */
+    padding: 10px 18px; /* فاصله داخلی */
+    border-radius: 8px; /* گرد کردن گوشه‌ها */
+    cursor: pointer; /* شکل موس */
+    font-family: inherit; /* استفاده از فونت اصلی */
+    text-decoration: none;
+}
+
+/* دکمه ورود */
+.login-btn {
+    background: transparent; /* بدون پس‌زمینه */
+    color: #6366f1; /* رنگ متن */
+}
+
+/* دکمه ثبت نام */
+.Register-btn {
+    background: transparent; /* بدون پس‌زمینه */
+    color: #6366f1; /* رنگ متن */
+}
+
+/* دکمه سبد خرید */
+.cart-btn {
+    background: #6366f1; /* رنگ پس‌زمینه */
+    color: white; /* رنگ متن */
+}
+
+/* ================= Hero ================= */
+.hero {
+    min-height: 550px; /* حداقل ارتفاع */
+    display: flex; /* چیدمان افقی */
+    align-items: center; /* وسط‌چین عمودی */
+    justify-content: space-between; /* فاصله دو بخش */
+    padding: 70px 10%; /* فاصله داخلی */
+    background: linear-gradient(
+            135deg, /* جهت گرادیان */ #eef2ff, /* رنگ اول */ #ffffff /* رنگ دوم */
+    );
+}
+
+/* متن Hero */
+.hero-text {
+    width: 52%; /* عرض بخش متن */
+}
+
+/* متن کوچک بالای عنوان */
+.small-title {
+    display: inline-block; /* اجازه تنظیم اندازه */
+    background: #e0e7ff; /* پس‌زمینه */
+    color: #4f46e5; /* رنگ متن */
+    padding: 9px 15px; /* فاصله داخلی */
+    border-radius: 20px; /* گرد کردن */
+    font-size: 14px; /* اندازه متن */
+    margin-bottom: 10px; /* فاصله پایین */
+}
+
+/* عنوان اصلی */
+.hero h1 {
+    font-size: 52px; /* اندازه عنوان */
+    line-height: 1.4; /* فاصله خطوط */
+    color: #111827; /* رنگ عنوان */
+    margin-bottom: 20px; /* فاصله پایین */
+}
+
+/* رنگ بخشی از عنوان */
+.hero h1 span {
+    color: #6366f1; /* رنگ بنفش */
+}
+
+/* متن توضیحات */
+.hero p {
+    font-size: 17px; /* اندازه متن */
+    line-height: 2; /* فاصله خطوط */
+    color: #6b7280; /* رنگ متن */
+    max-width: 650px; /* حداکثر عرض */
+}
+
+/* ================= دکمه‌های Hero ================= */
+.hero-buttons {
+    margin-top: 20px; /* فاصله دکمه‌ها از پاراگراف */
+    display: flex; /* قرار دادن دکمه‌ها کنار هم */
+    justify-content: center; /* قرار دادن دکمه‌ها در وسط بخش متن */
+    gap: 10px; /* فاصله بین دو دکمه */
+}
+
+/* ظاهر مشترک دکمه‌ها */
+.main-btn,
+.second-btn {
+    text-decoration: none; /* حذف خط لینک */
+    padding: 10px 12px; /* فاصله داخلی */
+    border-radius: 9px; /* گرد کردن */
+    transition: 0.3s; /* انیمیشن */
+}
+
+/* دکمه اصلی */
+.main-btn {
+    background: #6366f1; /* رنگ پس‌زمینه */
+    color: white; /* رنگ متن */
+}
+
+/* موس روی دکمه اصلی */
+.main-btn:hover {
+    background: #4f46e5; /* تغییر رنگ */
+}
+
+/* دکمه دوم */
+.second-btn {
+    border: 1px solid #d1d5db; /* حاشیه */
+    color: white; /* رنگ متن */
+    background: #6366f1; /* رنگ پس‌زمینه */
+}
+
+/* ================= Code Card ================= */
+.hero-card {
+    width: 40%; /* عرض کارت */
+}
+
+/* پنجره کد */
+.code-window {
+    background: #111827; /* رنگ پنجره */
+    border-radius: 15px; /* گرد کردن */
+    overflow: hidden; /* مخفی کردن بیرون */
+
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2); /* سایه */
+}
+
+/* نوار بالای پنجره */
+.window-top {
+    height: 45px; /* ارتفاع نوار */
+    background: #1f2937; /* رنگ نوار */
+    display: flex; /* چیدمان افقی */
+    align-items: center; /* وسط‌چین */
+    gap: 7px; /* فاصله دایره‌ها */
+    padding-right: 15px; /* فاصله از راست */
+}
+
+/* دایره‌های پنجره */
+.window-top span {
+    width: 12px; /* عرض */
+    height: 12px; /* ارتفاع */
+    background: #6b7280; /* رنگ */
+    border-radius: 50%; /* دایره کردن */
+}
+
+/* بخش کد */
+.code {
+    padding: 35px; /* فاصله داخلی */
+    color: white; /* رنگ متن */
+    font-family: Consolas, monospace; /* فونت کدنویسی */
+    direction: ltr; /* چپ به راست */
+    line-height: 2; /* فاصله خطوط */
+}
+
+/* تورفتگی کد */
+.indent {
+    padding-left: 25px; /* فاصله از چپ */
+}
+
+/* رنگ بنفش */
+.purple {
+    color: #c084fc; /* رنگ */
+}
+
+/* رنگ سبز */
+.green {
+    color: #86efac; /* رنگ */
+}
+
+/* ================= Courses ================= */
+.section,
+.courses {
+    padding: 80px 10%; /* فاصله بخش */
+}
+
+/* ================= عنوان بخش ================= */
+.section-title {
+    text-align: center; /* وسط‌چین */
+    margin-bottom: 45px; /* فاصله پایین */
+}
+
+/* متن کوچک عنوان */
+.section-title > span {
+    color: #6366f1; /* رنگ */
+    font-size: 14px; /* اندازه */
+    font-weight: bold; /* ضخیم */
+}
+
+/* عنوان اصلی */
+.section-title h2 {
+    font-size: 35px; /* اندازه */
+    margin: 10px 0; /* فاصله بالا و پایین */
+}
+
+/* توضیح عنوان */
+.section-title p {
+    color: #6b7280; /* رنگ متن */
+}
+
+/* ================= کارت‌ها ================= */
+.course-container {
+    display: grid; /* استفاده از Grid */
+    grid-template-columns:
+        repeat(3, 1fr); /* سه ستون */
+    gap: 25px; /* فاصله کارت‌ها */
+}
+
+/* کارت دوره */
+.course-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+    display: flex; /* کارت را فلکس می‌کند */
+    flex-direction: column; /* محتوا عمودی می‌شود */
+}
+
+/* حالت موس روی کارت */
+.course-card:hover {
+    transform: translateY(-8px); /* حرکت به بالا */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12); /* سایه بیشتر */
+}
+
+/*----------------------------------------------*/
+.course-image {
+    width: 100%;
+    height: 100%;
+}
+
+.course-image {
+    width: 100%;
+    height: 320.19px;
+}
+
+/* رنگ Python */
+.python {
+    background: #3776ab;
+}
+
+/* رنگ C# */
+.csharp {
+    background: #68217a;
+}
+
+/* رنگ HTML */
+.html {
+    background-color: #DB4D10;
+}
+
+/* ================= محتوای کارت ================= */
+/* محتوای کارت دوره */
+.course-content {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* دسته‌بندی */
+.course-category {
+    color: #6366f1; /* رنگ */
+    font-size: 13px; /* اندازه */
+}
+
+/* عنوان دوره */
+.course-content h3 {
+    margin: 12px 0; /* فاصله */
+    font-size: 20px; /* اندازه */
+    line-height: 1.7; /* فاصله خطوط */
+}
+
+/* توضیح دوره */
+.course-content p {
+    color: #6b7280; /* رنگ */
+    line-height: 1.8; /* فاصله خطوط */
+    font-size: 14px; /* اندازه */
+}
+
+/* ================= اطلاعات دوره ================= */
+.course-info {
+    display: flex; /* کنار هم */
+    justify-content: space-between; /* دو طرف */
+    margin-top: 20px; /* فاصله بالا */
+    font-size: 13px; /* اندازه */
+    color: #6b7280; /* رنگ */
+}
+
+/* ================= قیمت و دکمه ================= */
+/* قیمت و دکمه مشاهده دوره */
+.course-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+.directions {
+    direction: rtl;
+    text-align: left;
+}
+
+/* قیمت */
+.course-bottom strong {
+    color: #111827; /* رنگ قیمت */
+}
+
+/* دکمه مشاهده */
+.course-bottom button {
+    border: none; /* حذف حاشیه */
+    background: #6366f1; /* رنگ */
+    color: white; /* متن سفید */
+    padding: 9px 13px; /* فاصله داخلی */
+    border-radius: 7px; /* گرد کردن */
+    cursor: pointer; /* شکل موس */
+    font-family: inherit; /* فونت اصلی */
+}
+
+/* ================= Footer ================= */
+.footer {
+    background: #111827; /* رنگ پس‌زمینه */
+    color: white; /* رنگ متن */
+    padding: 50px 10%; /* فاصله داخلی */
+    display: grid; /* استفاده از Grid */
+    grid-template-columns:
+        2fr 1fr 1fr; /* سه ستون */
+    gap: 50px; /* فاصله ستون‌ها */
+}
+
+/* عنوان اصلی Footer */
+.footer h3 {
+    font-size: 25px; /* اندازه */
+    margin-bottom: 15px; /* فاصله پایین */
+}
+
+/* عنوان‌های فرعی */
+.footer h4 {
+    margin-bottom: 15px; /* فاصله پایین */
+}
+
+/* متن Footer */
+.footer p {
+    color: #9ca3af; /* رنگ خاکستری */
+    line-height: 2; /* فاصله خطوط */
+}
+
+/* لینک‌های Footer */
+.footer a {
+    display: block; /* هر لینک یک خط */
+    text-decoration: none; /* حذف خط */
+    color: #9ca3af; /* رنگ */
+    margin-bottom: 10px; /* فاصله پایین */
+}
+
+/* ================= Responsive ================= */
+/* وقتی عرض صفحه کمتر از 900px باشد */
+@media (max-width: 900px) {
+    /* مخفی کردن منو */
+    .navbar {
+        display: none;
+    }
+
+    /* عمودی کردن Hero */
+    .hero {
+        flex-direction: column; /* ستون کردن */
+        text-align: center; /* وسط‌چین متن */
+        gap: 50px; /* فاصله */
+    }
+
+    /* متن Hero */
+    .hero-text {
+        width: 100%; /* تمام عرض */
+    }
+
+    /* کارت کد */
+    .hero-card {
+        width: 90%; /* عرض کمتر */
+    }
+
+    /* وسط‌چین کردن دکمه‌ها */
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    /* یک ستونه کردن دوره‌ها */
+    .course-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* یک ستونه کردن Footer */
+    .footer {
+        grid-template-columns: 1fr;
+    }
+
+    /* تمام عرض کردن */
+    .w-full {
+        width: 100%;
+    }
+}
+
+/* ================= بخش پیشرفت دوره ================= */
+* {
+    box-sizing: border-box;
+}
+
+.progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.progress-container {
+    flex: 1;
+    height: 30px;
+    background: white;
+    border: 2px solid #777;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #1685ff;
+}
+
+#percent {
+    width: 50px;
+    color: #1685ff;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.Page-Next {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    background: rgb(99, 102, 241);
+    color: white;
+}
+
+.Page-Back {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    background: rgb(99, 102, 241);
+    color: white;
+    margin-top: 25px;
+}
+
+/* انتقال قیمت‌ها و دکمه به سمت چپ */
+.course-content .discount-pricing {
+    direction: ltr !important; /* جهت چپ به راست */
+    display: flex !important; /* فعال‌سازی فلکس */
+    flex-direction: column !important; /* قرارگیری عمودی */
+    align-items: flex-start !important; /* چسبیدن به سمت چپ */
+    width: 100% !important; /* عرض کامل */
+    margin: 0 !important; /* حذف فاصله بیرونی */
+    text-align: left !important; /* متن‌چین چپ */
+}
+
+/* چینش قیمت‌ها از سمت چپ */
+.course-content .discount-pricing .old-price,
+.course-content .discount-pricing .new-price {
+    display: block; /* هر قیمت در یک خط */
+    align-self: flex-start !important; /* انتقال به چپ */
+    text-align: left !important; /* متن‌چین چپ */
+    color: green;
+}
+
+/* قرارگیری دکمه زیر قیمت‌ها */
+.course-content .discount-pricing .course-bottom {
+    display: flex !important; /* فعال‌سازی فلکس */
+    justify-content: flex-start !important; /* دکمه سمت چپ */
+    align-self: stretch; /* استفاده از عرض موجود */
+    width: 100% !important; /* عرض کامل */
+    margin: 8px 0 0 0 !important; /* فاصله از قیمت */
+}
+
+.login-btn {
+    border: solid;
+    background: #6366f1;
+    font-family: inherit;
+    color: white;
+}
+
+.Register-btn {
+    border: solid;
+    background: #6366f1;
+    font-family: inherit;
+    color: white;
+}
+
+b {
+    margin-right: 5px
+}
+
+/* محل قرارگیری منو */
+.menu-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* دکمه باز کردن منو */
+.menu-button {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background-color: white;
+    cursor: pointer;
+    color: #333;
+}
+
+.menu-button:hover {
+    background-color: #eee;
+}
+
+/* آیکون کاربر */
+.menu-button svg {
+    width: 25px;
+    height: 25px;
+}
+
+/* کادر منوی کشویی */
+.menu-panel {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 300px;
+    min-height: 180px;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px #00000015;
+    z-index: 1000;
+}
+
+/* مخفی کردن منو */
+.hidden {
+    display: none;
+}
+
+#Codeshop {
+    width: 50px;
+    height: 50px;
+}
+
+.account-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.account-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    color: #3b82f6;
+    background-color: transparent;
+    border: 1px solid #3b82f6;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.account-btn:hover {
+    background-color: #eff6ff;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 110%;
+    right: 0;
+    width: 200px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px #0002;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px;
+    color: #333;
+    text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f1f5f9;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+#Page-Back {
+    text-decoration: none;
+}
+
+#Python-Caption1 {
+    font-size: 16px;
+}
+
+#Python-Caption2 {
+    color: blue;
+    font-size: 16px
+}
+
+#C-Caption1 {
+    font-size: 14px;
+}
+
+#C-Caption2 {
+    color: red;
+    font-size: 14px
+}
+
+#CH1 {
+    font-size: 15.9px;
+}
+
+#CH2 {
+    color: green;
+    font-size: 15.9px;
+}
+
+#JS1 {
+    font-size: 17.9px;
+}
+
+#JS2 {
+    font-size: 17.9px;
+    color: brown;
+}
+
+#C-Plus1 {
+    font-size: 18px;
+    color: yellow;
+}
+
+#Golang {
+    font-size: 16.9px;
+    color: #c2ff87;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: #f4f6fb;
+    color: #20243a;
+    line-height: 1.8;
+}
+
+header {
+    background: #171b35;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #171b35, #5141a5);
+    color: white;
+    min-height: 450px;
+    width: 100%;
+    height: 560px;
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 15px auto 30px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.container h1 {
+    margin-bottom: 15px;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    width: 250px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0000000c;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #00000018;
+}
+
+.card h2 {
+    color: #5141a5;
+    margin-bottom: 15px;
+}
+
+.card p {
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 20px;
+    color: #16a085;
+}
+
+.btn {
+    display: inline-block;
+    background: #6554c0;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #4936a1;
+}
+
+.contact-form {
+    background: white;
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: right;
+    box-shadow: 0 5px 20px #0000000c;
+}
+
+.contact-form label {
+    display: block;
+    margin: 15px 0 7px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    margin-top: 20px;
+}
+
+footer {
+    background: #171b35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+@media (max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+
+#PWJ{
+    color: #8B5CF6; font-size: 19.5px
+}

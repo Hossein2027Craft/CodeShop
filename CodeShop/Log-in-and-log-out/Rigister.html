@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>سامانه حساب کاربری</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <!-- ثبت نام -->
+    <section id="registerForm">
+        <h2>ایجاد حساب کاربری</h2>
+        <form id="signup" action="Login%20in.html">
+            <input
+                    type="text"
+                    id="username"
+                    placeholder="نام کاربری"
+                    minlength="3"
+                    maxlength="50"
+                    autocomplete="username"
+                    required
+            >
+            <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="آدرس ایمیل"
+                    maxlength="254"
+                    autocomplete="email"
+                    required
+            >
+            <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="رمز عبور (حداقل ۸ کاراکتر)"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+            >
+            <button type="submit">ایجاد حساب</button>
+        </form>
+        <p class="switch">
+            قبلاً ثبت‌نام کرده‌ای؟
+            <a id="showLogin" href="Login%20in.html">وارد شو</a>
+        </p>
+    </section>
+    <!-- پنل کاربر -->
+    <section id="dashboard" class="hidden">
+        <h2>خوش آمدی!</h2>
+        <p id="welcome"></p>
+        <button id="logout" type="button">خروج از حساب</button>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+</div>
+</body>
+</html>

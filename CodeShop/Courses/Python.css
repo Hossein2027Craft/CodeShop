@@ -1,0 +1,13 @@
+header{
+    height: 86.18px;
+    width: 100%;
+    display: flex;
+}
+div{
+    display: flex;
+    border: 1px solid floralwhite;
+}
+button{
+    width: 45.45px;
+    height: 45.45px;
+}

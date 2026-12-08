@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>سامانه حساب کاربری</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <!--  ورود -->
+    <section id="registerForm">
+        <h2>ورود حساب کاربری</h2>
+        <form id="signup" action="../Index.html" method="post">
+            <input
+                    type="text"
+                    id="username"
+                    placeholder="نام کاربری"
+                    minlength="3"
+                    maxlength="50"
+                    autocomplete="username"
+                    required
+            >
+            <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="رمز عبور"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="Enter-password"
+                    required
+            >
+            <button type="submit">ورود حساب</button>
+        </form>
+        <p class="switch">
+            حساب نداری ثبت‌نام کن!
+            <a id="showLogin" href="Rigister.html">ثبت‌نام شو</a>
+        </p>
+    </section>
+    <!-- ورود -->
+    <section id="loginForm" class="hidden">
+        <h2>ورود به حساب</h2>
+        <form id="login">
+            <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="آدرس ایمیل"
+                    autocomplete="email"
+                    required
+            >
+            <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="رمز عبور"
+                    autocomplete="current-password"
+                    required
+            >
+            <button type="submit">ورود</button>
+        </form>
+        <p class="switch">
+            <a id="showForgot">رمز عبورت را فراموش کرده‌ای؟</a>
+        </p>
+        <p class="switch">
+            حساب کاربری نداری؟
+            <a id="showRegister">ثبت‌نام کن</a>
+        </p>
+    </section>
+    <!-- بازیابی رمز عبور -->
+    <section id="forgotForm" class="hidden">
+        <h2>بازیابی رمز عبور</h2>
+        <p class="description">
+            ایمیلی را که با آن ثبت‌نام کرده‌ای وارد کن.
+            در صورت امکان، لینک بازیابی برایت ارسال می‌شود.
+        </p>
+        <form id="forgot">
+            <input
+                    type="email"
+                    id="forgotEmail"
+                    placeholder="آدرس ایمیل"
+                    autocomplete="email"
+                    required
+            >
+            <button type="submit">ارسال لینک بازیابی</button>
+        </form>
+        <a class="back-link" id="backToLogin">بازگشت به ورود</a>
+    </section>
+    <!-- تعیین رمز عبور جدید -->
+    <section id="resetForm" class="hidden">
+        <h2>تعیین رمز عبور جدید</h2>
+
+        <p class="description">
+            رمز عبور جدید خود را وارد کن.
+        </p>
+        <form id="reset">
+            <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="رمز عبور جدید"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+            >
+            <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="تکرار رمز عبور جدید"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+            >
+            <button type="submit">تغییر رمز عبور</button>
+        </form>
+        <a class="back-link" id="resetBackToLogin">
+            بازگشت به ورود
+        </a>
+    </section>
+    <!-- پنل کاربر -->
+    <section id="dashboard" class="hidden">
+        <h2>خوش آمدی!</h2>
+        <p id="welcome"></p>
+        <button id="logout" type="button">خروج از حساب</button>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+</div>
+<script src="Login-in.js"></script>
+</body>
+</html>

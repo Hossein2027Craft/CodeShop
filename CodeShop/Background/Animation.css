@@ -1,0 +1,663 @@
+/* تنظیمات اولیه */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* پس‌زمینه اصلی */
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #03020a;
+    font-family: Arial, sans-serif;
+}
+
+/* بوم ذرات */
+#canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* هاله‌های رنگی پس‌زمینه */
+.ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 20% 20%,
+    rgba(0, 100, 255, .15), transparent 45%),
+    radial-gradient(ellipse at 80% 70%,
+            rgba(255, 0, 180, .12), transparent 45%),
+    radial-gradient(ellipse at 50% 50%,
+            rgba(100, 0, 255, .10), transparent 50%);
+    animation: ambientColor 12s linear infinite;
+}
+
+/* تغییر رنگ هاله‌ها */
+@keyframes ambientColor {
+    to {
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* بخش مرکزی */
+.center {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+    animation: floating 5s ease-in-out infinite;
+}
+
+/* حرکت آرام مرکز */
+@keyframes floating {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+/* هاله نور پشت لوگو */
+.glow {
+    position: absolute;
+    top: 30px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: conic-gradient(
+            #00d5ff, #7733ff, #ff00a8,
+            #ffb000, #00ffb3, #00d5ff
+    );
+    filter: blur(80px);
+    opacity: .25;
+    animation: glowRotate 10s linear infinite;
+}
+
+/* چرخش رنگ نور */
+@keyframes glowRotate {
+    to {
+        transform: rotate(360deg);
+        filter: blur(80px) hue-rotate(360deg);
+    }
+}
+
+/* قاب لوگو */
+.logo {
+    position: relative;
+    width: 145px;
+    height: 145px;
+    filter: drop-shadow(0 0 15px #00aaff);
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+.logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ضربان لوگو */
+@keyframes logoPulse {
+    0%, 100% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.06;
+    }
+}
+
+/* نوشته پایتون */
+.title {
+    color: #fff;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: 800;
+    letter-spacing: 7px;
+    text-shadow: 0 0 8px #00d5ff,
+    0 0 25px #6d35ff,
+    0 0 45px #ff00bb;
+}
+
+/* متن زیر عنوان */
+.subtitle {
+    color: #c7c1e8;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* حلقه‌های تزئینی */
+.orbit {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(0, 220, 255, .25);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+    animation: orbitSpin 8s linear infinite;
+}
+
+.orbit.second {
+    width: 275px;
+    height: 275px;
+    border-color: rgba(255, 0, 200, .25);
+    animation-duration: 12s;
+    animation-direction: reverse;
+}
+
+/* چرخش حلقه‌ها */
+@keyframes orbitSpin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+/* تنظیم صفحه‌های کوچک */
+@media (max-width: 600px) {
+    .logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .glow {
+        width: 180px;
+        height: 180px;
+    }
+
+    .orbit {
+        width: 175px;
+        height: 175px;
+    }
+
+    .orbit.second {
+        width: 210px;
+        height: 210px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* احترام به تنظیم کاهش حرکت */
+@media (prefers-reduced-motion: reduce) {
+    .center, .logo, .glow, .orbit, .ambient {
+        animation: none;
+    }
+}
+
+/* متن و دکمه زیر عنوان */
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+    max-width: 350px;
+    pointer-events: auto;
+}
+
+/* متن معرفی پایتون */
+.intro p {
+    color: #00d5ff;
+    font-size: 13px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+/* دکمه ورود به دوره */
+.main-btn {
+    display: inline-block;
+    padding: 10px 28px;
+    color: white;
+    background: #6366f1;
+    border: 2px solid #00d5ff;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: 0.3s;
+}
+
+/* افکت هنگام حرکت موس */
+.main-btn:hover {
+    background: #7733ff;
+    box-shadow: 0 0 20px #00d5ff;
+    transform: scale(1.05);
+}
+
+:root {
+    color-scheme: light;
+    --ink: #182230;
+    --muted: #667085;
+    --line: #e7eaf0;
+    --brand: #635bff;
+    --soft: #f5f6ff;
+    --white: #fff
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #f7f8fc;
+    color: var(--ink);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.9
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+.site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--line)
+}
+
+.nav, .container {
+    width: min(1100px, calc(100% - 32px));
+    margin: auto
+}
+
+.nav {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px
+}
+
+.brand {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--brand)
+}
+
+.nav-link {
+    color: var(--muted);
+    font-size: .9rem
+}
+
+.layout {
+    display: grid;
+    grid-template-columns:minmax(0, 1.6fr) minmax(260px, .8fr);
+    gap: 24px;
+    padding: 36px 0
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden
+}
+
+.course-main {
+    padding: clamp(20px, 4vw, 40px)
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--brand);
+    background: var(--soft);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: .8rem;
+    font-weight: 700
+}
+
+h1 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    line-height: 1.6;
+    margin: 14px 0 8px
+}
+
+h2 {
+    font-size: 1.15rem;
+    margin: 0 0 12px
+}
+
+p {
+    margin: 8px 0;
+    color: var(--muted)
+}
+
+.teacher {
+    margin: 16px 0;
+    color: var(--ink);
+    font-weight: 700
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 24px
+}
+
+.tag {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 11px;
+    color: var(--muted);
+    font-size: .8rem
+}
+
+.section {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 22px
+}
+
+.detail-list {
+    padding: 0 20px 0 0;
+    margin: 0;
+    color: var(--muted)
+}
+
+.detail-list li {
+    padding: 3px 0
+}
+
+.side {
+    padding: 18px
+}
+
+.side h2 {
+    margin-top: 18px
+}
+
+.button {
+    display: block;
+    margin-top: 18px;
+    background: var(--brand);
+    color: #fff;
+    text-align: center;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: transform .2s, opacity .2s
+}
+
+.button:hover {
+    opacity: .92;
+    transform: translateY(-1px)
+}
+
+.note {
+    font-size: .82rem;
+    text-align: center
+}
+
+.related {
+    padding: 0 0 38px
+}
+
+.related h2 {
+    margin-bottom: 16px
+}
+
+.cards {
+    display: grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap: 16px
+}
+
+.course-card {
+    padding: 20px;
+    transition: transform .2s, border-color .2s
+}
+
+.course-card:hover {
+    transform: translateY(-3px);
+    border-color: #c7c4ff
+}
+
+.course-card p {
+    font-size: .9rem
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 18px 0;
+    color: var(--muted);
+    font-size: .82rem;
+    text-align: center
+}
+
+@media (max-width: 760px) {
+    .layout {
+        grid-template-columns:1fr;
+        padding: 22px 0
+    }
+
+    .side {
+        order: -1
+    }
+
+    .cards {
+        grid-template-columns:1fr
+    }
+
+    .nav {
+        min-height: 58px
+    }
+}
+
+/* تنظیمات اولیه */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* پس‌زمینه اصلی */
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #03020a;
+    font-family: Arial, sans-serif;
+}
+
+/* بوم ذرات */
+#canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* هاله‌های رنگی پس‌زمینه */
+.ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 20% 20%,
+    rgba(0, 100, 255, .15), transparent 45%),
+    radial-gradient(ellipse at 80% 70%,
+            rgba(255, 0, 180, .12), transparent 45%),
+    radial-gradient(ellipse at 50% 50%,
+            rgba(100, 0, 255, .10), transparent 50%);
+    animation: ambientColor 12s linear infinite;
+}
+
+/* تغییر رنگ هاله‌ها */
+@keyframes ambientColor {
+    to {
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* بخش مرکزی */
+.center {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+    animation: floating 5s ease-in-out infinite;
+}
+
+/* حرکت آرام مرکز */
+@keyframes floating {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+/* هاله نور پشت لوگو */
+.glow {
+    position: absolute;
+    top: 30px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: conic-gradient(
+            #00d5ff, #7733ff, #ff00a8,
+            #ffb000, #00ffb3, #00d5ff
+    );
+    filter: blur(80px);
+    opacity: .25;
+    animation: glowRotate 10s linear infinite;
+}
+
+/* چرخش رنگ نور */
+@keyframes glowRotate {
+    to {
+        transform: rotate(360deg);
+        filter: blur(80px) hue-rotate(360deg);
+    }
+}
+
+/* قاب لوگو */
+.logo {
+    position: relative;
+    width: 145px;
+    height: 145px;
+    filter: drop-shadow(0 0 15px #00aaff);
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+.logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ضربان لوگو */
+@keyframes logoPulse {
+    0%, 100% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.06;
+    }
+}
+
+/* نوشته پایتون */
+.title {
+    color: #fff;
+    font-size: clamp(27px, 5vw, 42px);
+    font-weight: 800;
+    letter-spacing: 7px;
+    text-shadow: 0 0 8px #00d5ff,
+    0 0 25px #6d35ff,
+    0 0 45px #ff00bb;
+}
+
+/* متن زیر عنوان */
+.subtitle {
+    color: #c7c1e8;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* حلقه‌های تزئینی */
+.orbit {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(0, 220, 255, .25);
+    border-radius: 50%;
+    transform: rotateX(65deg);
+    animation: orbitSpin 8s linear infinite;
+}
+
+.orbit.second {
+    width: 275px;
+    height: 275px;
+    border-color: rgba(255, 0, 200, .25);
+    animation-duration: 12s;
+    animation-direction: reverse;
+}
+
+/* چرخش حلقه‌ها */
+@keyframes orbitSpin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+/* تنظیم صفحه‌های کوچک */
+@media (max-width: 600px) {
+    .logo {
+        width: 105px;
+        height: 105px;
+    }
+
+    .glow {
+        width: 180px;
+        height: 180px;
+    }
+
+    .orbit {
+        width: 175px;
+        height: 175px;
+    }
+
+    .orbit.second {
+        width: 210px;
+        height: 210px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* احترام به تنظیم کاهش حرکت */
+@media (prefers-reduced-motion: reduce) {
+    .center, .logo, .glow, .orbit, .ambient {
+        animation: none;
+    }
+}
