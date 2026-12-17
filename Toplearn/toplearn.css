@@ -1,0 +1,196 @@
+* {
+    font-family: "b nazanin";
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.top-menu-nav ul {
+    display: flex;
+    gap: 25px;
+}
+
+.course-category-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.site-header .top-menu-nav a, .course-category-nav a {
+    text-decoration: none;
+    color: rgb(87, 193, 223);
+    font-size: 20px;
+}
+
+.site-header .top-menu-nav a:hover, .course-category-nav a:hover {
+    color: red;
+    opacity: 0.60;
+    text-shadow: 2px 2px 3px gray;
+}
+
+.site-header .avatr {
+    border-radius: 50%;
+}
+
+.topbaner .hero {
+    text-align: center;
+    font-size: larger;
+}
+
+.topbaner .hero .search {
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+.topbaner {
+    background-image: url("Image/Backgrond-image.png");
+    height: 500px;
+}
+
+.slider {
+    text-align: center;
+}
+
+.slider img {
+    border-radius: 20px;
+}
+
+.site-main h2:first-child {
+    border-right: 150px solid #3535e8;
+    line-height: 0.2;
+}
+
+.Lastest-courses h3 {
+    border-bottom: 2px solid #3535e8;
+    width: 170px;
+}
+
+.course-card {
+    border: 2px solid gray;
+    width: fit-content;
+    border-radius: 5px;
+}
+
+.course-card img, .article-card img {
+    border-radius: 5px 5px 0px 0px;
+    width: 400px;
+}
+
+.course-card .teacher {
+    color: rgb(96, 96, 94);
+}
+
+.course-card hr {
+    width: 80%;
+}
+
+.course-card .price {
+    direction: ltr;
+    color: lightgreen;
+}
+
+.course-card .durection {
+    color: rgb(29, 178, 215);
+}
+
+.course-card .price-value {
+    background-color: rgb(7, 188, 219);
+    border-radius: 20px;
+    color: black;
+}
+
+.article-card {
+    border: 2px solid gray;
+    border-radius: 5px;
+    width: 400px;
+    height: 400px;
+    overflow: hidden;
+}
+
+.footer-botton {
+    text-align: center;
+}
+
+.footer-top {
+    background-image: url("Image/Backgrond-image2.png");
+    background-color: rgb(21, 50, 72);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    direction: rtl;
+}
+
+.footer-top .newslatter input[type = 'tel'].footer-top .newslatter input[type = 'email'] {
+    width: 80px;
+    height: 30px;
+    font-size: larger;
+}
+
+.footer-top .newslatter input[type = 'tel'] {
+    background-color: green;
+    font-size: larger;
+    color: white;
+}
+
+.newslatter {
+    border: 2px dashed wheat;
+    width: fit-content;
+    height: fit-content;
+    align-self: center;
+}
+
+.footer-top .trust-symbols img {
+    border-radius: 20px;
+}
+
+.social-link .trust-symbols img {
+    border-radius: 20px;
+}
+
+.footer-top .social-link img {
+    width: 30px;
+    height: 30px;
+    padding: 8px;
+    background-color: transparent;
+    border-radius: 50%;
+    box-sizing: content-box;
+}
+
+.footer-top .footer-nav ul {
+    list-style: inside;
+}
+
+.footer-top .footer-nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-top .footer-nav ul {
+    display: flex;
+}
+
+.footer-top .footer-nav {
+    width: 100%;
+}
+
+.row {
+    margin-right: -15px;
+    margin-left: -15px;
+    display: inline-flex;
+}
+
+.row .col-md-4 .Image {
+    width: 140.23px;
+    height: 140px;
+}
+
+.statistic-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
